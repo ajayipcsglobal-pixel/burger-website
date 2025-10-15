@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FlameBurger Co. | The Juiciest Burgers in Town</title>
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Use Inter font for modern feel -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap" rel="stylesheet">
+    <!-- Load Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        /* Custom Tailwind Configuration (Inline for Single-File Mandate) */
+        /* Primary (Red) & Secondary (Gold/Yellow) Colors */
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'primary-red': '#cc3333', /* Appetizing Red */
+                        'secondary-gold': '#ffcc00', /* Cheese/Fries Gold */
+                        'dark-bg': '#1f1f1f', /* Grill/Char Black */
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #fefefe;
+        }
+        /* Hero background with a dark overlay and a placeholder image */
+        .hero-bg {
+            background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url('https://placehold.co/1920x800/222222/ffffff?text=FLAMEBURGER+HERO+IMAGE');
+            background-size: cover;
+            background-position: center;
+        }
+        .btn-cta {
+            transition: all 0.3s ease;
+        }
+        .btn-cta:hover {
+            box-shadow: 0 8px 25px rgba(255, 204, 0, 0.4);
+            transform: translateY(-2px);
+        }
+        /* Overriding portfolio specific styles */
+        .text-accent, .bg-accent, .section-separator {
+            /* Using food colors instead of original blue */
+            color: #cc3333 !important;
+            background-color: #cc3333 !important;
+        }
+        .hover-lift:hover {
+             transform: translateY(-2px); /* Reduced lift for food items */
+             box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+    </style>
+</head>
+<body class="text-gray-900">
+
+    <!-- Navigation Bar -->
+    <header class="sticky top-0 z-50 bg-white/95 backdrop-blur-sm shadow-md">
+        <nav class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex justify-between items-center">
+            <a href="#" class="text-3xl font-extrabold text-primary-red">
+                <span class="text-secondary-gold">Flame</span>Burger Co.
+            </a>
+            <div class="space-x-8 hidden md:flex">
+                <a href="#menu" class="text-gray-700 hover:text-primary-red font-semibold transition duration-150">Menu</a>
+                <a href="#quality" class="text-gray-700 hover:text-primary-red font-semibold transition duration-150">Our Promise</a>
+                <a href="#location" class="text-gray-700 hover:text-primary-red font-semibold transition duration-150">Location & Hours</a>
+                <a href="#" class="bg-primary-red text-white px-4 py-2 rounded-full font-semibold hover:bg-red-700 transition">Order Now</a>
+            </div>
+            <!-- Mobile Menu Button -->
+            <button class="md:hidden text-gray-700 focus:outline-none">
+                <i data-lucide="menu" class="w-6 h-6"></i>
+            </button>
+        </nav>
+    </header>
+
+    <main>
+        
+        <!-- 1. Hero Section -->
+        <section id="hero" class="hero-bg h-[60vh] md:h-[80vh] flex items-center justify-center text-center">
+            <div class="max-w-4xl mx-auto px-4">
+                <h1 class="text-4xl sm:text-6xl md:text-7xl font-extrabold leading-tight text-white mb-6 drop-shadow-lg">
+                    CRAVING THE CRUNCH?
+                </h1>
+                <p class="text-xl sm:text-2xl text-secondary-gold font-medium mb-10 drop-shadow-md">
+                    Hand-Smashed Patties, Fresh Veggies, & Secret Sauce. Pure satisfaction guaranteed.
+                </p>
+                <a href="#menu" class="btn-cta bg-secondary-gold text-dark-bg font-extrabold text-lg py-4 px-10 rounded-full shadow-2xl inline-flex items-center space-x-2">
+                    <span>SEE THE FULL MENU</span>
+                    <i data-lucide="chef-hat" class="w-6 h-6"></i>
+                </a>
+            </div>
+        </section>
+
+        <!-- 2. Quality Promise Section (Replaced Metrics) -->
+        <section id="quality" class="py-12 bg-white/95 rounded-xl mx-4 lg:mx-0 metric-glow z-10 relative">
+            <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+                 <h2 class="text-3xl font-bold text-center text-primary-red mb-8">Our Flame-Grilled Promise</h2>
+                <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-8 text-center">
+                    
+                    <!-- Promise 1: Freshness -->
+                    <div class="p-4">
+                        <i data-lucide="leaf" class="w-8 h-8 mx-auto text-green-600 mb-2"></i>
+                        <div class="text-xl font-bold text-gray-900">Farm Fresh</div>
+                        <p class="text-gray-500 font-medium mt-1">Produce sourced locally</p>
+                    </div>
+
+                    <!-- Promise 2: Quality Beef -->
+                    <div class="p-4 border-t sm:border-t-0 md:border-x border-gray-100">
+                        <i data-lucide="steak" class="w-8 h-8 mx-auto text-primary-red mb-2"></i>
+                        <div class="text-xl font-bold text-gray-900">100% Angus</div>
+                        <p class="text-gray-500 font-medium mt-1">Never frozen, hand-smashed</p>
+                    </div>
+
+                    <!-- Promise 3: Flame Grilled -->
+                    <div class="p-4 border-t md:border-t-0 border-gray-100">
+                        <i data-lucide="flame" class="w-8 h-8 mx-auto text-secondary-gold mb-2"></i>
+                        <div class="text-xl font-bold text-gray-900">Flame Kissed</div>
+                        <p class="text-gray-500 font-medium mt-1">Perfect sear and char</p>
+                    </div>
+
+                     <!-- Promise 4: Speed -->
+                    <div class="p-4 border-t sm:border-t-0 md:border-l border-gray-100">
+                        <i data-lucide="clock" class="w-8 h-8 mx-auto text-gray-500 mb-2"></i>
+                        <div class="text-xl font-bold text-gray-900">Quick Service</div>
+                        <p class="text-gray-500 font-medium mt-1">Fast delivery & pickup</p>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. Menu Preview Section (Replaced Case Studies) -->
+        <section id="menu" class="py-20 md:py-28 px-4 bg-dark-bg text-white">
+            <h2 class="text-4xl font-bold text-center text-secondary-gold mb-4">Our Signature Menu</h2>
+            <div class="section-separator bg-secondary-gold"></div>
+            <p class="text-center text-gray-400 mb-12 max-w-2xl mx-auto">
+                Explore our best-sellers, crafted with passion and flame-grilled to perfection.
+            </p>
+            
+            <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-8">
+                
+                <!-- Menu Item 1: The Classic -->
+                <div class="bg-white rounded-xl overflow-hidden shadow-2xl hover:shadow-primary-red/50 transition duration-300 transform hover-lift">
+                    <img src="https://placehold.co/600x400/cc3333/ffffff?text=Classic+Cheeseburger" 
+                         alt="Classic FlameBurger" 
+                         class="w-full h-48 object-cover">
+                    <div class="p-6 text-gray-800">
+                        <h3 class="text-2xl font-bold mb-2 text-primary-red">The Flame Classic</h3>
+                        <p class="text-gray-600 text-sm mb-4">The original: single patty, melted cheddar, crisp lettuce, tomato, and our tangy signature sauce.</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-3xl font-extrabold text-dark-bg">£9.99</span>
+                            <a href="#" class="bg-secondary-gold text-dark-bg font-bold py-2 px-6 rounded-full text-sm hover:bg-yellow-400">Add to Cart</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Menu Item 2: The Spicy Kick -->
+                <div class="bg-white rounded-xl overflow-hidden shadow-2xl hover:shadow-primary-red/50 transition duration-300 transform hover-lift">
+                    <img src="https://placehold.co/600x400/ffcc00/cc3333?text=Spicy+Chili+Burger" 
+                         alt="Spicy Kick Burger" 
+                         class="w-full h-48 object-cover">
+                    <div class="p-6 text-gray-800">
+                        <h3 class="text-2xl font-bold mb-2 text-primary-red">The Inferno Kick</h3>
+                        <p class="text-gray-600 text-sm mb-4">Double patty, pepper jack cheese, pickled jalapeños, and a fiery smoked chili mayo. Handle with care!</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-3xl font-extrabold text-dark-bg">£11.49</span>
+                            <a href="#" class="bg-secondary-gold text-dark-bg font-bold py-2 px-6 rounded-full text-sm hover:bg-yellow-400">Add to Cart</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Menu Item 3: The Veggie Option -->
+                <div class="bg-white rounded-xl overflow-hidden shadow-2xl hover:shadow-primary-red/50 transition duration-300 transform hover-lift">
+                    <img src="https://placehold.co/600x400/669933/ffffff?text=Veggie+Burger" 
+                         alt="Veggie Delight Burger" 
+                         class="w-full h-48 object-cover">
+                    <div class="p-6 text-gray-800">
+                        <h3 class="text-2xl font-bold mb-2 text-primary-red">The Earth Stack</h3>
+                        <p class="text-gray-600 text-sm mb-4">A savory plant-based patty, avocado, arugula, and balsamic glaze on a toasted brioche bun. Delightfully green.</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-3xl font-extrabold text-dark-bg">£10.99</span>
+                            <a href="#" class="bg-secondary-gold text-dark-bg font-bold py-2 px-6 rounded-full text-sm hover:bg-yellow-400">Add to Cart</a>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- 4. Location & Hours (Replaced Professional Timeline) -->
+        <section id="location" class="py-20 md:py-28 px-4 bg-white/70">
+            <h2 class="text-4xl font-bold text-center text-gray-900 mb-4">Find Us & Operating Hours</h2>
+            <div class="section-separator"></div>
+
+            <div class="max-w-4xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-10">
+                
+                <!-- Location Map Placeholder -->
+                <div class="bg-gray-200 p-8 rounded-xl shadow-lg border border-gray-300 flex items-center justify-center h-64 md:h-full">
+                    <p class="text-gray-500 font-semibold text-center">MAP GOES HERE (e.g., Google Maps Embed)</p>
+                </div>
+
+                <!-- Hours and Address -->
+                <div class="space-y-6 text-lg">
+                    <div class="p-6 bg-white rounded-xl shadow-md">
+                        <h3 class="text-2xl font-bold text-primary-red mb-2 flex items-center space-x-2"><i data-lucide="map-pin" class="w-5 h-5"></i><span>Our Location</span></h3>
+                        <p class="text-gray-700">123 Fire Lane, Borough of Flavor, London SW1A 0AA</p>
+                    </div>
+                    
+                    <div class="p-6 bg-white rounded-xl shadow-md">
+                        <h3 class="text-2xl font-bold text-primary-red mb-2 flex items-center space-x-2"><i data-lucide="calendar-check" class="w-5 h-5"></i><span>Operating Hours</span></h3>
+                        <ul class="text-gray-700 space-y-1">
+                            <li>**Mon - Fri:** 11:00 AM - 10:00 PM</li>
+                            <li>**Sat - Sun:** 12:00 PM - 11:00 PM</li>
+                        </ul>
+                    </div>
+
+                     <a href="tel:+1234567890" class="w-full block text-center bg-secondary-gold text-dark-bg font-extrabold py-3 px-8 rounded-full shadow-lg hover:bg-yellow-400 transition">
+                         Call for Takeout: +1 234 567 890
+                    </a>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- 5. Final Order CTA Section (Replaced Contact) -->
+        <section id="contact" class="py-20 bg-primary-red/95 text-white">
+            <div class="max-w-4xl mx-auto text-center px-4">
+                <h2 class="text-3xl md:text-4xl font-bold mb-4">Ready to Get Fired Up?</h2>
+                <p class="text-xl opacity-90 mb-8">
+                    Don't wait! Place your order online for quick pickup or seamless delivery straight to your door.
+                </p>
+                <div class="flex flex-col sm:flex-row justify-center space-y-4 sm:space-y-0 sm:space-x-6">
+                    <a href="#" class="btn-cta bg-secondary-gold text-dark-bg font-bold py-3 px-8 rounded-full shadow-xl hover:bg-yellow-400 transition duration-300 inline-flex items-center justify-center space-x-2">
+                        <i data-lucide="shopping-cart" class="w-5 h-5"></i>
+                        <span>Place Order Now</span>
+                    </a>
+                    <a href="#menu" class="bg-transparent border border-white text-white font-bold py-3 px-8 rounded-full shadow-xl hover:bg-white/10 transition duration-300 inline-flex items-center justify-center space-x-2">
+                        <i data-lucide="book-open" class="w-5 h-5"></i>
+                        <span>Browse Menu</span>
+                    </a>
+                </div>
+            </div>
+        </section>
+        
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-dark-bg text-white py-6">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center md:flex md:justify-between md:items-center">
+            <p class="text-sm text-gray-400">&copy; 2025 FlameBurger Co. All rights reserved.</p>
+            <div class="flex justify-center space-x-6 mt-4 md:mt-0">
+                <a href="#" class="text-gray-400 hover:text-secondary-gold transition duration-150">
+                    <i data-lucide="facebook" class="w-5 h-5"></i>
+                </a>
+                <a href="#" class="text-gray-400 hover:text-secondary-gold transition duration-150">
+                    <i data-lucide="instagram" class="w-5 h-5"></i>
+                </a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Initialize Lucide Icons -->
+    <script>
+        lucide.createIcons();
+    </script>
+</body>
+</html>
